@@ -1,0 +1,23 @@
+## Overview
+
+IMOT² is a platform for real estate agencies that I'm building with my co-founder. Each agency gets its own listings, team, leads, viewings and conversations, kept separate from every other agency's. We're starting with North Macedonia, so it works in Macedonian, Albanian and English.
+
+The screenshots show demo mode, with made-up data.
+
+## What I work on
+
+I build the website and the dashboard in Next.js. The backend and the AI are my co-founder's side, and we share the types between the two.
+
+- **Dashboard:** leads, listings, owners, viewings, saved searches, conversations and team targets, with what each person sees depending on their role and the agency's plan.
+- **Chat widget:** agencies add it to their own website with one line of code. Visitors can search listings, ask for an agent and book a viewing.
+- **Three languages:** translation keys are type-checked, so a typo fails the build.
+
+## How it's built
+
+- **Frontend:** Next.js, TypeScript, Tailwind CSS and next-intl.
+- **Backend:** a Fastify API with Supabase (Postgres, auth and storage). Row-level security is a second line of defense between agencies.
+- **Monorepo:** pnpm workspaces for the web app, the API and the shared types.
+
+## What's next
+
+The platform is still in development. The source code is private.

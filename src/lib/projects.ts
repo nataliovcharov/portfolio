@@ -5,6 +5,16 @@
  */
 export type ProjectLink = { label: string; href: string };
 
+export type Screenshot = {
+  src: string;
+  // dark mode version, when the app has one
+  srcDark?: string;
+  alt: string;
+  caption: string;
+  width: number;
+  height: number;
+};
+
 export type Project = {
   slug: string;
   title: string;
@@ -14,10 +24,58 @@ export type Project = {
   tags: string[];
   featured?: boolean;
   video?: { src: string; poster: string };
+  // wide image (16:9) for the featured card, when there's no video
+  cover?: string;
+  screenshots?: Screenshot[];
   links: ProjectLink[];
 };
 
 export const projects: Project[] = [
+  {
+    slug: "imot2",
+    title: "IMOT²",
+    summary:
+      "A multi-tenant platform for real estate agencies, with a dashboard for leads, listings and viewings and an AI chat assistant for their websites. In Macedonian, Albanian and English.",
+    year: "2026",
+    role: "Co-founder",
+    tags: ["TypeScript", "Next.js", "Tailwind CSS", "Fastify", "Supabase", "PostgreSQL"],
+    featured: true,
+    cover: "/images/imot2-cover.jpg",
+    screenshots: [
+      {
+        src: "/images/imot2-dashboard.jpg",
+        srcDark: "/images/imot2-dashboard-dark.jpg",
+        alt: "Dashboard home with listing and viewing totals, today's priorities and the lead pipeline",
+        caption: "The agency's home screen",
+        width: 1920,
+        height: 1200,
+      },
+      {
+        src: "/images/imot2-leads.jpg",
+        srcDark: "/images/imot2-leads-dark.jpg",
+        alt: "Table of leads with their source, interest, assigned agent and stage",
+        caption: "Leads from the website, the AI chat and Viber",
+        width: 1920,
+        height: 1200,
+      },
+      {
+        src: "/images/imot2-assistant.jpg",
+        srcDark: "/images/imot2-assistant-dark.jpg",
+        alt: "List of AI assistant conversations, some marked as needing an agent",
+        caption: "Conversations that need a person are flagged",
+        width: 1920,
+        height: 1200,
+      },
+      {
+        src: "/images/imot2-chat.jpg",
+        alt: "Chat widget answering a search for a flat with a matching listing and a button to book a viewing",
+        caption: "The chat widget on an agency's website",
+        width: 800,
+        height: 1600,
+      },
+    ],
+    links: [],
+  },
   {
     slug: "dupka",
     title: "Dupka",
