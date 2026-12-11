@@ -20,6 +20,7 @@ export const experience: Experience[] = [
     companyUrl: "https://autheit.com/",
     location: "New York, NY · Hybrid",
     start: "Sep 2025",
+    end: "Oct 2026",
     highlights: [
       "Built a proprietary computer vision system for luxury handbag authentication as founding engineer, using deep learning, anomaly detection and transfer learning in Python and PyTorch.",
       "Developed a FastAPI and PostgreSQL REST API that runs ML inference on user submissions for expert review.",

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import DemoVideo from "@/components/DemoVideo";
+import ScreenshotGallery from "@/components/ScreenshotGallery";
 import Tag from "@/components/Tag";
 import { getProject, projects } from "@/lib/projects";
 
@@ -18,13 +19,12 @@ export async function generateMetadata({
   const { slug } = await params;
   const project = getProject(slug);
   if (!project) return {};
+  const image = project.video?.poster ?? project.screenshots?.[0]?.src;
   return {
     title: project.title,
     description: project.summary,
     alternates: { canonical: `/projects/${slug}` },
-    openGraph: project.video
-      ? { images: [{ url: project.video.poster, alt: project.title }] }
-      : undefined,
+    openGraph: image ? { images: [{ url: image, alt: project.title }] } : undefined,
   };
 }
 
@@ -75,6 +75,12 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
       {project.video && (
         <div className="mt-12">
           <DemoVideo src={project.video.src} poster={project.video.poster} title={project.title} />
+        </div>
+      )}
+
+      {project.screenshots && (
+        <div className="mt-12">
+          <ScreenshotGallery screenshots={project.screenshots} />
         </div>
       )}
 
